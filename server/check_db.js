@@ -1,0 +1,1 @@
+const mysql = require('mysql2/promise'); async function run() { const c = await mysql.createConnection({host:'127.0.0.1',user:'root',password:'root123',database:'railway_db'}); const [r] = await c.query('SHOW COLUMNS FROM payments LIKE \'payment_status\''); console.log(r); c.end(); } run();
