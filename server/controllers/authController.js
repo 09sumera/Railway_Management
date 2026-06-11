@@ -16,7 +16,7 @@ const registerUser = async (req, res) => {
             return res.status(400).json({ message: 'Please provide all required fields' });
         }
 
-        const [existingUsers] = await pool.query('SELECT * FROM Users WHERE email = ?', [email]);
+        const [existingUsers] = await pool.query('SELECT * FROM users WHERE email = ?', [email]);
         if (existingUsers.length > 0) {
             return res.status(400).json({ message: 'User already exists' });
         }
@@ -25,7 +25,7 @@ const registerUser = async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, salt);
 
         const [result] = await pool.query(
-            'INSERT INTO Users (name, email, password, phone, role) VALUES (?, ?, ?, ?, ?)',
+            'INSERT INTO users (name, email, password, phone, role) VALUES (?, ?, ?, ?, ?)',
             [name, email, hashedPassword, phone, 'user']
         );
 
@@ -45,7 +45,7 @@ const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
         
-        const [users] = await pool.query('SELECT * FROM Users WHERE email = ?', [email]);
+        const [users] = await pool.query('SELECT * FROM users WHERE email = ?', [email]);
         if (users.length === 0) {
             return res.status(401).json({ message: 'Invalid credentials' });
         }
@@ -71,7 +71,7 @@ const loginUser = async (req, res) => {
 
 const getUserProfile = async (req, res) => {
     try {
-        const [users] = await pool.query('SELECT user_id, name, email, phone, role FROM Users WHERE user_id = ?', [req.user.id]);
+        const [users] = await pool.query('SELECT user_id, name, email, phone, role FROM users WHERE user_id = ?', [req.user.id]);
         if (users.length === 0) {
             return res.status(404).json({ message: 'User not found' });
         }
